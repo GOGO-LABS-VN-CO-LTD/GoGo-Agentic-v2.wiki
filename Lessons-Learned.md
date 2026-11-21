@@ -1,0 +1,137 @@
+# Lessons Learned — pain points, issues and resolutions
+
+Purpose: a durable record of what went wrong while building GoGo-Agentic V2, why, and how it was fixed. Every entry is written so it can later be ingested into the Brain as a structured fact. Format per entry: **Symptom → Root cause → Resolution → Evidence → Prevention**. Append new entries at the top of each section; never rewrite history, add a correcting entry instead.
+
+## 1. brain-real (Cognee 1.6.10 live qualification)
+
+### LL-BR-01 · Read-only container had no /tmp (2026-11-21)
+- **Symptom:** first brain-real run failed immediately: tsx `ENOENT /tmp/tsx-501`.
+- **Root cause:** candidate container runs with `--read-only`; tsx needs a writable temp dir.
+- **Resolution:** bounded tmpfs `--tmpfs /tmp:rw,nosuid,nodev,size=64m,nr_inodes=4096,mode=1777` (#78).
+- **Evidence:** run after #78 reached the suite.
+- **Prevention:** any read-only sandbox needs an explicit, size-bounded writable scratch.
+
+### LL-BR-02 · Completion status name mismatch (2026-11-21)
+- **Symptom:** ingest rows failed `ingest_completion_unconfirmed`.
+- **Root cause:** Cognee 1.6.10 reports `PipelineRunCompleted`; the adapter regex did not accept it.
+- **Resolution:** status regex `/^(pipeline_run_?completed|pipelineRunCompleted|completed|success)$/i` (#69).
+- **Prevention:** pin provider enums from the live pinned version, not from docs.
+
+### LL-BR-03 · Admin calls timed out at the search budget (2026-11-21)
+- **Symptom:** `TimeoutError` on dataset/permission admin calls.
+- **Root cause:** admin calls shared `SEARCH_MS=1000`.
+- **Resolution:** admin calls bounded at 5 s; searches keep SEARCH_MS (#69).
+- **Prevention:** separate budgets for control-plane vs measured data-plane calls.
+
+### LL-BR-04 · Strict schema vs the real /search envelope (2026-11-21)
+- **Symptom:** Zod strict parse failed on live search responses.
+- **Root cause:** schema written from docs; real envelope has group fields (`dataset_id`, `dataset_name`, `dataset_tenant_id`, `search_result`) and 26-key hits.
+- **Resolution:** pinned schema captured from the live 1.6.10 response; separate strict schema for `CHUNKS_LEXICAL` (graph node shape, `type: 'DocumentChunk'` literal) (#69, R69-F-03).
+- **Prevention:** capture provider shapes from the pinned image; one strict schema per mode; never widen to make a test pass.
+
+### LL-BR-05 · First search after cognify ~1.5 s (2026-11-21)
+- **Symptom:** every row timed out in shared bootstrap.
+- **Root cause:** cold dataset open on first search.
+- **Resolution:** Owner decision: one warm-up per dataset after cognify, excluded from measurement, timed from control-side log stamps (±250 ms) (#79).
+- **Prevention:** separate warm-up from verdict, and make the validator prove the warm-up happened where claimed.
+
+### LL-BR-06 · LRU=2 eviction made searches slow again (2026-11-21)
+- **Symptom:** ~1520 ms searches even after warm-up; repeat search 71 ms.
+- **Root cause:** `DATABASE_MAX_LRU_CACHE_SIZE=2` evicted datasets; reopen ~1.5 s.
+- **Resolution:** Owner option A: LRU 8 (p50 63 ms, p95 78 ms); later re-warm before every counted search (option A) because the suite uses >8 datasets.
+- **Prevention:** size provider caches against the number of live tenants/datasets; reopen latency is a production finding for infra sizing (G8).
+
+### LL-BR-07 · OOM kill caused a 401 cascade that looked like isolation failures (2026-11-21)
+- **Symptom:** many rows failed `provider_http_401`, isolation rows looked broken (BR-14/15/19/26/29/31).
+- **Root cause:** each open dataset spawns vector + graph child processes (~0.35–0.44 GB); worker ~2.2 GB; at 3 GiB Cognee was OOM-killed at the 5th dataset; the restarted worker generated a random JWT secret, invalidating all tokens.
+- **Resolution:** Owner raised Cognee to 6 GiB and Colima to 10 GiB; per-run `FASTAPI_USERS_JWT_SECRET` passed only to the compose environment; Gate 0 re-measured and re-signed (#79).
+- **Evidence:** runs 9028–9031, peak 3.8–5.0 GiB, no OOM; Gate 0 run ba713d81.
+- **Prevention:** before trusting a security failure, check for a cascade (OOM, restart, auth reset). Never weaken an isolation assertion; re-measure.
+
+### LL-BR-08 · Validator timed the warm-up but not the counted search (2026-11-21)
+- **Symptom:** Astra found a 1500 ms counted search could still produce PASS.
+- **Root cause:** `matches()` ignored the counted request's timestamp.
+- **Resolution:** each counted search bounded by SEARCH_MS on control-side timestamps (#79, 971e2a7).
+- **Prevention:** every budget claimed in a receipt must be checked against control-side evidence, not candidate-reported numbers.
+
+### LL-BR-09 · Searches outside marker windows were invisible (2026-11-21)
+- **Resolution:** reject any `POST /search` outside bootstrap/row windows (#79). Residual: client-aborted searches leave no access-log line → trusted-admission request recorder (F-01).
+
+### LL-BR-10 · Hidden bugs behind OOM (2026-11-21)
+- **Symptom:** after OOM was fixed, new failures appeared.
+- **Root cause:** duplicate synthetic `key_id` (`brains_key_id_key`) and a delete route that did not exist in 1.6.10.
+- **Resolution:** unique key per brain; `DELETE /api/v1/delete?data_id=&dataset_id=` with success receipt (#69).
+- **Prevention:** a crash early in a run hides later defects; re-run the full matrix after every infra fix.
+
+### LL-BR-11 · BR-27 failed only on the musl image (2026-11-21)
+- **Symptom:** BR-27 FAIL in brain-real, PASS in CI.
+- **Root cause:** `@temporalio/testing` loads the glibc-only core-bridge; suite image is `node:22-alpine` (musl); CI is glibc.
+- **Resolution:** Activity context built from `@temporalio/activity` only; transitive + direct guard forbids worker/testing/core-bridge imports in `test/brain-real` (#75).
+- **Prevention:** match test runtime libc to production; guard native deps in sandboxed suites.
+
+### LL-BR-12 · "Red" brain-real is not always a failure (2026-11-21)
+- **Fact:** the driver exits with the suite status, so BLOCKED rows make the job red even when the validator accepted every receipt (22 PASS / 11 BLOCKED / 0 FAIL). Read the TAP + validator result, not the job colour. Qualification needs 33/33 (#81).
+
+## 2. CI and GitHub
+
+### LL-CI-01 · Temporal shards waited on Sengi (2026-11-21)
+- **Resolution:** Temporal shards moved to Blacksmith (#76); shard split (#71); short injected timings (#72).
+
+### LL-CI-02 · A PR controls its own CI admission (security CI-62-01 / CI-71-01)
+- **Root cause:** `ci.yml` runs on `pull_request` from PR content; shard matrix built by candidate code; `find-ci-receipt.ts` trusted names.
+- **Resolution (in progress):** trusted-admission design (Astra Rev 2), App `gogo-admission`, environment `trusted-admission`, `enforce_admins`; S1 verifier (#83). Issue #82.
+- **Prevention:** admission must be decided by a trusted revision; candidate-produced names/matrices are never authority.
+
+### LL-CI-03 · Committed Python bytecode (2026-11-21)
+- **Root cause:** `git add -A deploy` after running validator tests.
+- **Resolution:** #80 removed it and ignored `__pycache__/`, `*.pyc`.
+- **Prevention:** stage explicit paths; keep ignore rules for every language used.
+
+### LL-CI-04 · Stacked PRs after squash merge (2026-11-21)
+- **Symptom:** rebasing #69/#75 conflicted on control files.
+- **Root cause:** stacked branches carried old copies of control files that had since landed via separate PRs.
+- **Resolution:** rebuild by path: branch from develop, take only candidate paths from the old tip; retarget the child PR before deleting the parent branch.
+- **Prevention:** control and candidate code never share a PR.
+
+### LL-CI-05 · Local branch upstream pointed at develop
+- **Symptom:** plain `git push` tried to push to `develop`.
+- **Resolution:** push with an explicit refspec `HEAD:refs/heads/<branch>`; reset upstream. Branch protection blocked nothing here because we stopped first.
+- **Prevention:** always push with an explicit refspec from worktrees.
+
+## 3. Policy engine (G4 V2-014)
+
+### LL-G4-01 · PL/pgSQL IF ends at its first THEN
+- **Symptom:** migration 0026 parse error 42601.
+- **Resolution:** compute the nested CASE into a variable before the IF.
+
+### LL-G4-02 · pg returns custom array types as strings
+- **Symptom:** 7 S3 integration tests failed with empty errors.
+- **Root cause:** `v2.id[]` decoded as a string; Zod rejected it before any policy path ran.
+- **Resolution:** cast to `text[]` in the query.
+- **Prevention:** cast custom-domain arrays explicitly; empty error strings mean a lost error object — log the real cause.
+
+### LL-G4-03 · A mutant test failed for the wrong reason
+- **Root cause:** SQL wrapped across lines, the mutation removed only one side; PostgreSQL raised a different error and `assert.rejects` hid it.
+- **Resolution:** match across line breaks; assert the intended failure.
+- **Prevention:** a mutant must fail at the intended assertion, not just fail.
+
+### LL-G4-04 · Recovery artifact vs later migrations
+- **Root cause:** a recovery build cut at S2 cannot serve a DB that already applied 0028.
+- **Resolution:** Astra SA Revision 3.6: two pinned artifacts by DB history; rehearse with the exact executable.
+
+## 4. Process and collaboration
+
+### LL-PR-01 · Reviews: one find round, one confirmation, then the SA fixes
+- Prevents endless review loops; the SA fixing the remainder is accountable.
+
+### LL-PR-02 · Alternate coders and reviewers (Opus↔Sol, Fable↔Astra); reviewer ≠ writer
+- Reduces shared blind spots; recorded in `dev/handoffs/agentic-v2/plan-sec-a3-20261121.md`.
+
+### LL-PR-03 · Agent claims need verification
+- Several agent reports were partly wrong (a "byte-identical" claim covered only owned files; a FAIL-before case did not reproduce). Reviewers re-ran fault injection. Rule: verify claims with commands; record corrections in the PR.
+
+### LL-PR-04 · Shared admin token is a residual risk
+- Branch protection with `enforce_admins` stops mistakes, not a deliberate admin-token bypass. Production needs a non-admin agent identity (O-7).
+
+---
+Source: decisions-log 2026-11-21, PRs #64–#83, issues #81/#82, review files in `dev/handoffs/agentic-v2/`.
