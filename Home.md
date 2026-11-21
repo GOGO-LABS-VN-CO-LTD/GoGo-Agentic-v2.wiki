@@ -16,7 +16,7 @@ Viết lại production của GoGo-Agentic bằng strict TypeScript: lý luận 
 
 ## Giai đoạn hiện tại (2026-11-21)
 
-G1, G2, G3 đã merge; R02 (#55) đã merge `c67d025`; Gate 0 đã ký 09:27 ICT. Đang làm: R03 (Cognee brain provider, #64/#69/#73), G4 V2-014 (access control, #15), tăng tốc CI Temporal (#71/#72). Chi tiết ở [[Status]].
+Đã merge: G1–G3, R02 (#55), Gate 0 (ký lại 6 GiB), CI Temporal (#71/#72/#76), brain-real control (#73/#77/#78/#79), R03 part 1 (#64). Đang làm: R03 adapter #69, 2b #75, G4 #74, trusted admission. 12 dòng brain-real BLOCKED theo dõi ở #81. Chi tiết ở [[Status]].
 
 ## Cách dùng wiki
 
