@@ -1,6 +1,6 @@
 # Status
 
-Trạng thái tại 2026-11-21 (tối). `origin/develop` = `2773fc2` (#64).
+Trạng thái tại 2026-11-21 (tối). `origin/develop` = `269d022` (#89).
 
 ## Đã merge hôm nay
 
@@ -16,6 +16,14 @@ Trạng thái tại 2026-11-21 (tối). `origin/develop` = `2773fc2` (#64).
 | #78 | `/tmp` tmpfs cho suite read-only | `52f9981` |
 | #79 | Validator: warm-up, re-warm, SEARCH_MS mỗi counted search, Cognee 6 GiB, JWT secret mỗi run | `faefd87` |
 | #64 | R03 part 1: BrainReadPort, gateway, boundary guard | `2773fc2` |
+| #69 | R03 2a Cognee adapter + brain-real suite | `0cd1e57` |
+| #80 | Drop committed pycache | `01f9370` |
+| #75 | R03 2b trusted Brain Activity (BR-27 PASS) | `41dcfa7` |
+| #90 | BrainRecord on every Brain turn (P2) | `07c9b04` |
+| #92 | R01-a checks the product invariant first (P2) | `7e767a3` |
+| #86 | AC prerequisites pinned in baseline (P2) | `d97d81d` |
+| #87 | ADR 0001/0004 sync (P2) | `475b186` |
+| #89 | NO_BRAIN cannot be chosen by data (P2) | `269d022` |
 
 ## Đang mở
 
