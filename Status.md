@@ -37,7 +37,7 @@ Trạng thái tại 2026-11-23. `origin/develop` = `c9d7ccf` (#103).
 - Golden Scenario: **không PASS E2E** — bước 3, 5 PASS ở biên; bước 6 EXPECTED_DENY (`submitExecution` → `policy_unavailable`); bước 7, 8 NOT_IMPLEMENTED; còn lại BLOCKED vì thiếu production composition root.
 - GO/NO-GO: Isolated DEV **GO** · Owner-supervised pilot **NO-GO** · Full cutover **NO-GO**.
 - Điểm: code quality 9.5/10 · production readiness 5.5/10.
-- Evidence: xem [[Evidence]].
+- Báo cáo đầy đủ: [[Rehearsal-R0]] · Evidence: [[Evidence]].
 
 ## Security (audit P0/P1 2026-11-22 + cập nhật)
 
