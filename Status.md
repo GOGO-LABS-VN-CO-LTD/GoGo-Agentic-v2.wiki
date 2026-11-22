@@ -1,6 +1,6 @@
 # Status
 
-Trạng thái tại 2026-11-22 02:3x ICT. `origin/develop` = `e599849` (#95).
+Trạng thái tại 2026-11-22 chiều. `origin/develop` = `905bbaa` (#97).
 
 ## Đã merge hôm nay
 
@@ -27,6 +27,11 @@ Trạng thái tại 2026-11-22 02:3x ICT. `origin/develop` = `e599849` (#95).
 | #83, #84, #85, #88 | TA S1, R01-j/c, owner-decisions registry | `6af4bbc`, `3dd9d39`, `6735c09`, `30ab06b` |
 | #93 | A3 S1: versioned C-OPS, read-only sampler, v2 contract dormant (2026-11-22) | `f426910` |
 | #95 | Trusted admission S2: controller + executor (2026-11-22) | `e599849` |
+| #96 | CI: feature branches run only via PR (no duplicate push run) | `a6b10fe` |
+| #74 | G4 policy engine S1–S4a, migrations 0026–0029 (Owner: "xanh là merged") | `d16d859` |
+| #91 | OpenRouter notice provider, migration 0030 | `b974ef9` |
+| #94 | A3 S10: production reasoning root + durable Brain audit, migration 0031 | `6d54107` |
+| #97 | Trusted admission S3: approval ledger + gogo-admission publisher (shadow, no key) | `905bbaa` |
 
 ## Đang mở
 

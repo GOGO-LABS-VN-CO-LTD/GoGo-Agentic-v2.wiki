@@ -153,5 +153,13 @@ Purpose: a durable record of what went wrong while building GoGo-Agentic V2, why
 - **Root cause:** S4a cases wrote into shared scopes/pools; the 240 s suite timeout then hid later results.
 - **Resolution:** per-case database/pool for S4a ingress; suite timeout 420 s; assertions unchanged.
 
+### LL-S0-01 · Offline rehearsal needed six runs; each failure was the runner, not the product
+- **Symptoms → fixes:** Docker `--tmpfs` is `noexec` (esbuild postinstall EACCES → `exec` on that one tmpfs); cleanup aborted under `set -e` and lost logs (`set +e` in cleanup); `colima delete` kept the data disk (`--data`); `temporal-sql-tool` defaults to port 3306 (`-p 5432`); bind mountpoint inside a read-only bind must pre-exist (`mkdir`); Temporal image env-var start exited in 3 s (start like gate0 with a config file); namespace missing + frontend cache (~10 s); no Cognee readiness wait (gate0 `wait_ready`).
+- **Prevention:** reuse the repo's proven start commands (gate0 / temporal-topology) instead of re-deriving; always save container logs before cleanup; never let one slow step mask a missing readiness wait.
+
+### LL-PR-07 · Squash-merged group PR breaks follow-up merges
+- **Symptom:** merging develop into the old G4 branch after #74 squash conflicted in 12 files.
+- **Resolution:** `git rebase --onto origin/develop <old-head>` for the follow-up commit only (git.md stacked-PR rule).
+
 ---
 Source: decisions-log 2026-11-21, PRs #64–#83, issues #81/#82, review files in `dev/handoffs/agentic-v2/`.
