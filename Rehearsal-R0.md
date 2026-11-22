@@ -1,5 +1,22 @@
 # Rehearsal R0 — Báo cáo cuối (GoGo-Agentic V2)
 
+## Trang chi tiết
+- [[R0-Final-Report]] — báo cáo cuối A–F
+- [[R0-Inventory]] — kiểm kê 11 module
+- [[R0-Test-Results]] — baseline 8 suite, receipt CI đúng SHA
+- [[R0-Integration-Matrix]] — 9 luồng tích hợp
+- [[R0-Golden-Scenario]] — Golden Scenario từng bước + probe
+- [[R0-Failure-Injection]] — failure injection
+- [[R0-Security-Gates]] — Trusted Admission, Brain A3, G4/G5
+- [[R0-Resource-Usage]] — thời gian, runner, tài nguyên
+- [[R0-Blockers]] — critical path B1–B3
+- [[R0-Addendum-c9d7ccf]] — G5 Workspace/Lease (#103)
+
+## Log CI (GitHub Actions, đúng SHA)
+- af76f57: https://github.com/GOGO-LABS-VN-CO-LTD/GoGo-Agentic-v2/actions/runs/45046434922
+- c9d7ccf: https://github.com/GOGO-LABS-VN-CO-LTD/GoGo-Agentic-v2/actions/runs/45049461704
+
+
 - Reference SHA Owner giao: `af76f57e5d529234f3240363628fb1ce8c269002`. **Mốc cuối R0: `c9d7ccf3e82dcd7d96d0bb447bcb421733e4071c`** (= af76f57 + PR #103, merge theo lệnh Owner trong lúc R0).
 - Phạm vi chạy: chỉ đọc source tại SHA (checkout `src/`, `git status` sạch), receipt CI đúng SHA (run 45046434922 @af76f57, run 45049461704 @c9d7ccf), unit/probe không container. Không container trên MacBook/mini, không ghi GitHub, không dispatch workflow, không CLI tốn phí.
 - **Kết luận một dòng: R0 KHÔNG thành công ở mức full E2E.** Tất cả test hiện có đều xanh, nhưng không có đường production entry nào chạy được Golden Scenario mà không bypass.
