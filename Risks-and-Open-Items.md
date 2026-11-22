@@ -30,3 +30,10 @@ Chính sách blocker (decisions-log 2026-11-20): mỗi blocker có ID, bằng ch
 
 ---
 Cập nhật lần cuối: 2026-11-21 · Nguồn: `dev/handoffs/agentic-v2/STATE.md`, `review-pr73.out`, `fable-g4-v2-014-design.md`, `fable-r03-rebase-review.md`, `gate0/report-20261121T022238Z.md`, `dev/policy/decisions-log.md`
+
+## Blocker từ Rehearsal R0 (2026-11-23)
+| ID | Nội dung | Bằng chứng | Cách gỡ |
+| --- | --- | --- | --- |
+| R0-B1 | Không có production composition root/entry (reasoning root không có caller, ResolveEvidence/artifact writer thiếu) | R0 integration-matrix, root.ts:13-18 | G4 S6a PR-A/B/C/D (#114, #113, #111, PR-D) |
+| R0-B2 | Execution deny-only, chưa có authorized launch/workspace, 019, probe macOS | R0 golden bước 6 EXPECTED_DENY | G5 #18/#19 integration slices, 019, probe macOS |
+| R0-B3 | Gốc tin cậy chưa enforce (X-01, guest pin, App key, O-3, #82 S5) | security-gates.md | O-7 rollout → #110 → ký B → pin → key/ownerIds → O-3 |

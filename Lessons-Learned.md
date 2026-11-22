@@ -161,5 +161,25 @@ Purpose: a durable record of what went wrong while building GoGo-Agentic V2, why
 - **Symptom:** merging develop into the old G4 branch after #74 squash conflicted in 12 files.
 - **Resolution:** `git rebase --onto origin/develop <old-head>` for the follow-up commit only (git.md stacked-PR rule).
 
+### LL-PROC-01 — Two Claude sessions drove the same pipeline (2026-11-22)
+- **Symptom:** in PR #105's worktree two Opus agents fixed PRA-F-01 at once; one agent's mutant-restore overwrote the other's `control.ts`/`publisher.ts`, the mutants log got a foreign section ending MISMATCH, and #103's worktree had 6 partial edits from an agent this session never launched.
+- **Root cause:** a second session (same scratchpad, same agent IDs reachable) resumed the same subagents/worktrees with no ownership lock.
+- **Resolution:** Owner named one owning session; the other stopped all writes and handed off; dirty trees backed up (scratchpad `backup-mixed-*`), reset to HEAD, fixes relaunched with one writer per worktree.
+- **Evidence:** cross-session messages 2026-11-22 ~18:20 ICT; `ta-pra-mutants.log` superseded section.
+- **Prevention:** one session owns `dev-worktrees-v2-*` writes; one writer per worktree; agents never run mutants in a shared tree; check `git status` before resuming an agent in a worktree.
+
 ---
 Source: decisions-log 2026-11-21, PRs #64–#83, issues #81/#82, review files in `dev/handoffs/agentic-v2/`.
+
+### LL-R0-01 — Test xanh không phải E2E (2026-11-23)
+- **Symptom:** 8/8 suite exact SHA xanh (1042 pass) nhưng Golden Scenario không chạy được.
+- **Root cause:** các module có E3 riêng lẻ; không có production composition root/entry nối chúng; execution deny-only theo thiết kế.
+- **Resolution:** R0 ghi rõ PASS/EXPECTED_DENY/BLOCKED/NOT_IMPLEMENTED từng bước; critical path B1–B3.
+- **Evidence:** `rehearsal-R0-af76f57/final-report.md`.
+- **Prevention:** mỗi rehearsal phải thử entry production thật và đếm luồng E2E, không đếm số test.
+
+### LL-R0-02 — Sandbox Codex chặn `/bin/ps` (2026-11-23)
+- **Symptom:** Sol/Astra báo `npm run check` đỏ 2 test `runner-guard` dù code đúng.
+- **Root cause:** sandbox `workspace-write` cấm inspect process cha.
+- **Resolution:** DEV chạy lại `npm run check` trên host trước khi commit.
+- **Prevention:** coi 2 test runner-guard fail trong sandbox là môi trường; luôn có lượt check trên host.

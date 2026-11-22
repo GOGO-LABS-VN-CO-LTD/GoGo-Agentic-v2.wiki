@@ -59,3 +59,6 @@ Chạy 2026-11-21 10:31 ICT (cửa sổ `v2-r02-candidate-20261120` / `v2-r02-ba
 
 ---
 Cập nhật lần cuối: 2026-11-21 · Nguồn: `gate0/report-20261121T022238Z.md`, `r02-run-candidate-PASS-658ee24.log`, `r02-run-baseline-FAILBEFORE-1b69606.log`, `STATE.md`
+
+## Rehearsal R0 (2026-11-23, mốc c9d7ccf)
+Workspace: `dev/handoffs/agentic-v2/rehearsal-R0-af76f57/` — inventory.md, test-results.md (+addendum c9d7ccf), integration-matrix.md, golden-scenario.md, failure-injection.md, security-gates.md, resource-usage.md, blockers.md, addendum-c9d7ccf.md, final-report.md, ci/ + ci-c9d7ccf/ (log job đúng SHA). CI receipts: run 45046434922 @af76f57, run 45049461704 @c9d7ccf. Audit P0/P1: `audit-p0p1-20261122.md` (+ phụ lục R03-SEC-01b, TA E2E, A1/A1b/A3).

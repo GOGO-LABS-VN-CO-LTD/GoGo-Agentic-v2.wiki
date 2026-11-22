@@ -1,63 +1,53 @@
 # Status
 
-Trạng thái tại 2026-11-22 chiều. `origin/develop` = `905bbaa` (#97).
+Trạng thái tại 2026-11-23. `origin/develop` = `c9d7ccf` (#103).
 
-## Đã merge hôm nay
+## Đã merge 2026-11-22 → 23
 
 | PR | Nội dung | Merge |
 | --- | --- | --- |
-| #55 | R02 real-node reasoning | `c67d025` |
-| #66, #68, #70 | Gate 0 tooling | `8c7f1e8`, `ccb34f4`, `cac0c89` |
-| #71 | Tách shard Temporal thành 2 | `3d23a41` |
-| #72 | Timing ngắn trong integration test | `177dd25` |
-| #73 | brain-real control plane trên develop | `dc229e6` |
-| #76 | Temporal shards chạy trên Blacksmith | `c3032a9` |
-| #77 | Failure summary đã redact | `e587d89` |
-| #78 | `/tmp` tmpfs cho suite read-only | `52f9981` |
-| #79 | Validator: warm-up, re-warm, SEARCH_MS mỗi counted search, Cognee 6 GiB, JWT secret mỗi run | `faefd87` |
-| #64 | R03 part 1: BrainReadPort, gateway, boundary guard | `2773fc2` |
-| #69 | R03 2a Cognee adapter + brain-real suite | `0cd1e57` |
-| #80 | Drop committed pycache | `01f9370` |
-| #75 | R03 2b trusted Brain Activity (BR-27 PASS) | `41dcfa7` |
-| #90 | BrainRecord on every Brain turn (P2) | `07c9b04` |
-| #92 | R01-a checks the product invariant first (P2) | `7e767a3` |
-| #86 | AC prerequisites pinned in baseline (P2) | `d97d81d` |
-| #87 | ADR 0001/0004 sync (P2) | `475b186` |
-| #89 | NO_BRAIN cannot be chosen by data (P2) | `269d022` |
-| #83, #84, #85, #88 | TA S1, R01-j/c, owner-decisions registry | `6af4bbc`, `3dd9d39`, `6735c09`, `30ab06b` |
-| #93 | A3 S1: versioned C-OPS, read-only sampler, v2 contract dormant (2026-11-22) | `f426910` |
-| #95 | Trusted admission S2: controller + executor (2026-11-22) | `e599849` |
-| #96 | CI: feature branches run only via PR (no duplicate push run) | `a6b10fe` |
-| #74 | G4 policy engine S1–S4a, migrations 0026–0029 (Owner: "xanh là merged") | `d16d859` |
-| #91 | OpenRouter notice provider, migration 0030 | `b974ef9` |
-| #94 | A3 S10: production reasoning root + durable Brain audit, migration 0031 | `6d54107` |
-| #97 | Trusted admission S3: approval ledger + gogo-admission publisher (shadow, no key) | `905bbaa` |
+| #94 | A3 S10 production reasoning root + durable Brain audit | `6d54107` |
+| #97 | Trusted admission S3 ledger + publisher | `905bbaa` |
+| #98 | G5 #18 slice 1 — CLI process lifecycle (dormant) | `a752b0f` |
+| #99 | G4 S4b — policy cho Effects/Reasoning | `63f35b8` |
+| #100 | Trusted admission S4 — shadow E2E, docs-only skip, master invalidation, sweep hằng ngày | `b611a6b` |
+| #101 | G4 S5 — RLS matrix 2.728 ô, GATE_CASES 52/52 operation | `49cbfb5` |
+| #102 | A3 S2 — side-door, JWT fixture (D-3), cleanup, BR-18 (dormant) | `a76bb0e` |
+| #103 | G5 #19 slice 2 — worktree lease (dormant), shard `integration-g5-workspace` | `c9d7ccf` |
+| #104 | Runner job guard (R03-SEC-01b) | `3d8e60b` |
+| #105 | Trusted admission producer identity per event (TA-NEW-01/01b) | `87ef996` |
+| #106, #107 | Docs (host controls; ADR 0001/0004 citations) | `2682140`, `df552e7` |
+| #108 | KVM probe (PASS: KVM usable, 6 GiB prealloc ok, headroom 986 MiB) | `ccba0f7` |
+| #109 | Guest run split + KVM step + download timeout | `8bcd300` |
+| #112 | CI job `v2` chạy trên Blacksmith | `af76f57` |
 
 ## Đang mở
 
-| Nhóm / task | PR | Trạng thái | Cổng còn thiếu |
-| --- | --- | --- | --- |
-| R03 2a Cognee adapter + brain-real suite | #69 (head `8fd91db`, base develop) | Dựng lại trên develop sau #64; Astra xác nhận R69-F-01..03 | CI, review clean, đề xuất 1 run brain-real chính thức trên head mới |
-| R03 2b Activity wiring | #75 (draft) | Fable review clean (SA fix `a0f4acd`) | Rebase lên develop sau #69; chạy lại brain-real |
-| G4 V2-014 access control | #74 (draft, head `2b4f924`) | S1–S3 xong, CI xanh; S2 CODEOWNER đã ký | S4a/S4b, S5, S6 (sau R03), S7; cắt `recovery/014` |
-| Dọn `.pyc` lỡ commit trong #79 | #80 | Mở | CI |
-| brain-real 12 dòng BLOCKED | #81 (issue) | Theo dõi | Xem issue |
-| Trusted admission (CI-62-01, CI-71-01, R03-SEC-01, F-01) | — | Thiết kế Astra revision 2 xong | Kế hoạch PR nhỏ; App + environment đã tạo |
+| PR | Nội dung | Trạng thái |
+| --- | --- | --- |
+| #110 | Guest image builder | Astra (SA) sửa phần còn lại sau confirm |
+| #111 | C1 closed Brain ports | Astra (SA) sửa phần còn lại (guard bị nới F-06) |
+| #113 | G4 S6a-2 snapshot store + migration 0032 | Sol sửa vòng 1; cần Owner ký sha256 migration |
+| #114 | G4 S6a-1 authority + executions | Astra review vòng tìm; cần CODEOWNER |
 
-## brain-real
+## Rehearsal R0 (2026-11-23, mốc `c9d7ccf`)
 
-- Gate 0 ký lại ở 2 CPU / 6 GiB / 10 GiB (run `ba713d81`, SHA `09e7ef6`), Colima 10 GiB.
-- Run chính thức `44899366622` (develop `faefd87`, candidate `012b32d`): validator chấp nhận, 21 PASS, 12 BLOCKED đúng thiết kế, 0 FAIL. Owner chấp nhận làm receipt cho #64/#69. Job đỏ tới khi đủ 33 dòng (#81).
+- Baseline: 8/8 suite CI exact SHA xanh, 1042 pass / 0 fail, PostgreSQL + Temporal + Docker thật (run 45049461704).
+- Integration matrix 9 luồng: 2 PASS (E3), 1 PARTIAL, 6 BLOCKED.
+- Golden Scenario: **không PASS E2E** — bước 3, 5 PASS ở biên; bước 6 EXPECTED_DENY (`submitExecution` → `policy_unavailable`); bước 7, 8 NOT_IMPLEMENTED; còn lại BLOCKED vì thiếu production composition root.
+- GO/NO-GO: Isolated DEV **GO** · Owner-supervised pilot **NO-GO** · Full cutover **NO-GO**.
+- Điểm: code quality 9.5/10 · production readiness 5.5/10.
+- Evidence: xem [[Evidence]].
 
-## Owner đã làm / còn chờ
+## Security (audit P0/P1 2026-11-22 + cập nhật)
 
-| Việc | Trạng thái |
+| Finding | Trạng thái |
 | --- | --- |
-| O-1 App `gogo-admission` (checks:write, metadata:read, chỉ repo này) + environment `trusted-admission` (chỉ `develop`) | Xong; private key chưa tạo (sau canary) |
-| O-2 `enforce_admins` trên develop/master | Xong |
-| O-6 runner group `brain-real` chỉ repo này + `brain-real.yml@develop` | Xác nhận |
-| O-7 danh tính agent không admin | Chờ Owner tạo tài khoản |
-| O-3 chuyển required checks sang `trusted-admission/<branch>` | Sau negative tests + E2E |
+| CI-62-01 / CI-71-01 | P1 mở — trusted admission chạy live shadow E2E (#107); còn guest pin, App key + ownerIds, O-3 |
+| R03-SEC-01 | P2 mở — chờ #82 S5 (sau O-7) |
+| R03-SEC-01b | **CLOSED — VERIFIED** (group restriction, canary âm, hook, A1/A1b/A3) |
+| X-01 (agent = admin Owner) | P1 mở — kế hoạch O-7 đã chốt, chờ rollout |
 
----
-Nguồn: `dev/policy/decisions-log.md`, `dev/handoffs/agentic-v2/STATE.md`, `gh pr list` (repo V2).
+## Chờ Owner
+
+O-7 rollout · ký bước B guest image · CODEOWNER #114 + migration 0032 · capture container A3 (D-11) · tiêu chí pilot OD đã chốt (OD-4 O-3 trước S1, OD-5 Brain hẹp, C1 tới 2026-12-31).
