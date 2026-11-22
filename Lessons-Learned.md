@@ -133,5 +133,25 @@ Purpose: a durable record of what went wrong while building GoGo-Agentic V2, why
 ### LL-PR-04 · Shared admin token is a residual risk
 - Branch protection with `enforce_admins` stops mistakes, not a deliberate admin-token bypass. Production needs a non-admin agent identity (O-7).
 
+### LL-PR-05 · Codex refuses to run outside a git repo
+- **Symptom:** two Astra runs exited instantly; output said "Not inside a trusted directory and --skip-git-repo-check was not specified".
+- **Root cause:** workspace root is not a git repo; only worktrees are.
+- **Resolution / prevention:** always pass `--skip-git-repo-check` when `-C` is the workspace root; check the `.out` tail a few seconds after launch.
+
+### LL-PR-06 · Approvals relayed agent-to-agent are not consent
+- **Symptom:** Owner chose "install Colima"; the Opus agent's `brew install colima` was denied by Claude Code's permission system ("Undermining Oversight").
+- **Root cause:** the Owner's choice reached the agent only as an agent message; host installs need the user's own action or a permission rule.
+- **Resolution:** Owner runs `! brew install colima` in the main prompt. **Prevention:** host-level installs go to the Owner directly.
+
+### LL-G4-05 · PostgreSQL infers one type per parameter
+- **Symptom:** S4a fixture failed with `42P08 inconsistent types deduced for parameter $4` (CI only; no local PG).
+- **Root cause:** the same `$4` was used as `v2.digest` and as `text` in one statement.
+- **Resolution:** explicit `$4::text` casts; domain/FK checks still run on write. **Prevention:** cast reused parameters; run PG shard before claiming CI-ready.
+
+### LL-G4-06 · Shared fixture scope turns one failure into a cascade
+- **Symptom:** 10–14 PostgreSQL tests failed after one S4a case (audit counts 3≠1, revision_conflict, FK errors, closed pool).
+- **Root cause:** S4a cases wrote into shared scopes/pools; the 240 s suite timeout then hid later results.
+- **Resolution:** per-case database/pool for S4a ingress; suite timeout 420 s; assertions unchanged.
+
 ---
 Source: decisions-log 2026-11-21, PRs #64–#83, issues #81/#82, review files in `dev/handoffs/agentic-v2/`.

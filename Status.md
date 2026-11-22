@@ -1,6 +1,6 @@
 # Status
 
-Trạng thái tại 2026-11-21 (tối). `origin/develop` = `269d022` (#89).
+Trạng thái tại 2026-11-22 02:3x ICT. `origin/develop` = `e599849` (#95).
 
 ## Đã merge hôm nay
 
@@ -24,6 +24,9 @@ Trạng thái tại 2026-11-21 (tối). `origin/develop` = `269d022` (#89).
 | #86 | AC prerequisites pinned in baseline (P2) | `d97d81d` |
 | #87 | ADR 0001/0004 sync (P2) | `475b186` |
 | #89 | NO_BRAIN cannot be chosen by data (P2) | `269d022` |
+| #83, #84, #85, #88 | TA S1, R01-j/c, owner-decisions registry | `6af4bbc`, `3dd9d39`, `6735c09`, `30ab06b` |
+| #93 | A3 S1: versioned C-OPS, read-only sampler, v2 contract dormant (2026-11-22) | `f426910` |
+| #95 | Trusted admission S2: controller + executor (2026-11-22) | `e599849` |
 
 ## Đang mở
 
