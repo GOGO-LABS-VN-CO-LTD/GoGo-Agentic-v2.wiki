@@ -18,9 +18,9 @@ Trạng thái tại 2026-11-23 ~11:30 ICT. `origin/develop` = `9ffb67b` (#110). 
 ## Đang mở
 | Việc | Trạng thái |
 | --- | --- |
-| Guest build fix (`bugfix/GOGO-82-guest-build-qemu-drive`) | Sol sửa → Astra review → Owner duyệt → dispatch lại |
+| Guest build fix (`bugfix/GOGO-82-guest-build-qemu-drive`) | Sol sửa xong; chờ host check → PR → Astra review → Owner duyệt → dispatch lại |
 | #114 G4 S6a-1 | Astra SA fix xong (chưa commit); cần host check, CI, Owner ký lại CODEOWNER + duyệt merge |
-| PR-D G4 entry | Chưa bắt đầu; design R3.9 phải viết lại cho Cognee authenticated |
+| PR-D G4 entry + Cognee có xác thực | Owner duyệt hướng mới; Astra thiết kế Rev 4.0 (adapter G8 thật + shard `integration-cognee`) |
 
 ## Kết quả audit directive
 - A3: 0/33 đủ điều kiện tại SHA (19 PASS lịch sử @066f5ed).

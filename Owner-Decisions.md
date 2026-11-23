@@ -11,7 +11,8 @@ Nguyên văn theo ngày: `dev/policy/decisions-log.md` (số dòng là tại 202
 | 2026-11-23 | Phân vai V2: Sol code; Astra SA/review/QA/SA-fix; luật review 1 tìm → sửa → 1 xác nhận → SA sửa. Thay mọi luật Opus/Fable và ngưỡng quota 85%/80% |
 | 2026-11-23 | Luật mới thay luật cũ thì **xoá luật cũ** (đã xoá 9 dòng: merge tự động, chia Opus/Fable, ngưỡng quota, C1/OD-5 hẹp, R3.9 O-1/O-3) |
 | 2026-11-23 | Owner ký CODEOWNER migration 0032 sha256 `ddbd982357fff957572e1500fdf3ded38725953ea398f7e8cc505fa9d983e422`; duyệt merge #113 + #110 (merge ≠ nghiệm thu); dispatch build guest đầu tiên |
-| 2026-11-23 | **Chờ Owner:** xác nhận lại OD-5 (đề nghị: C1 chỉ cho test fail-closed DEV, pilot qua authenticated Cognee); có áp luật không-merge-khi-chưa-duyệt cho repo GoGo khác không |
+| 2026-11-23 | OD-5/C1 thay: port đóng chỉ là test fail-closed; nối Cognee có xác thực ngay (adapter G8 thật + shard CI `integration-cognee` Cognee 1.6.10 pin, model local, không secret, E3 không tính A3); Owner duyệt trước policy change shard; Astra thiết kế lại PR-D, Sol code |
+| 2026-11-23 | **Chờ Owner:** có áp luật không-merge-khi-chưa-duyệt cho repo GoGo khác không |
 
 ## Quyết định V2, 2026-11-21
 
