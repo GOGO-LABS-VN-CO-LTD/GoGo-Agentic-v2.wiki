@@ -11,3 +11,5 @@
 - [[Team-and-Process]]
 - [[Lessons-Learned]]
 - [[Rehearsal-R0]]
+- [[Directive-Gap-20261123]]
+- [[Session-Handoff-20261123]]

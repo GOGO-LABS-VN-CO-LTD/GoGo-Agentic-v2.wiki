@@ -2,12 +2,22 @@
 
 Nguyên văn theo ngày: `dev/policy/decisions-log.md` (số dòng là tại 2026-11-21, có thể dịch chuyển khi log dài thêm; tra bằng `rtk grep -n '<từ khoá>' dev/policy/decisions-log.md`).
 
+## Quyết định V2, 2026-11-23
+
+| Ngày | Quyết định (rút gọn) |
+| --- | --- |
+| 2026-11-23 | Owner directive "Enforce Real Integration, Evidence-Driven Acceptance & Finish What We Start": Cognee bắt buộc, A3 33/33 PASS thật; mock không tính; P0/P1 cần FAIL-before/PASS-after/regression; 6 status chuẩn; DONE cần Owner acceptance; closed ports/NO_BRAIN chỉ là fail-closed |
+| 2026-11-23 | **Không merge PR V2 nếu Owner chưa duyệt** (thay luật "đủ cổng thì merge" 2026-11-21) |
+| 2026-11-23 | Phân vai V2: Sol code; Astra SA/review/QA/SA-fix; luật review 1 tìm → sửa → 1 xác nhận → SA sửa. Thay mọi luật Opus/Fable và ngưỡng quota 85%/80% |
+| 2026-11-23 | Luật mới thay luật cũ thì **xoá luật cũ** (đã xoá 9 dòng: merge tự động, chia Opus/Fable, ngưỡng quota, C1/OD-5 hẹp, R3.9 O-1/O-3) |
+| 2026-11-23 | Owner ký CODEOWNER migration 0032 sha256 `ddbd982357fff957572e1500fdf3ded38725953ea398f7e8cc505fa9d983e422`; duyệt merge #113 + #110 (merge ≠ nghiệm thu); dispatch build guest đầu tiên |
+| 2026-11-23 | **Chờ Owner:** xác nhận lại OD-5 (đề nghị: C1 chỉ cho test fail-closed DEV, pilot qua authenticated Cognee); có áp luật không-merge-khi-chưa-duyệt cho repo GoGo khác không |
+
 ## Quyết định V2, 2026-11-21
 
 | Ngày | Quyết định (rút gọn) | decisions-log |
 | --- | --- | --- |
 | 2026-11-21 | Nơi lưu trữ duy nhất = GitHub Wiki của repo V2; org nâng GitHub Team để bật wiki private; nháp ở `dev/handoffs/agentic-v2/wiki/` | dòng 5 |
-| 2026-11-21 | Chia việc xen kẽ: Opus code ngang Sol, Fable review ngang Astra; reviewer khác người viết; thay `no-fable-unless-asked` cho V2; vẫn 1 vòng tìm + 1 vòng xác nhận | dòng 6 |
 | 2026-11-21 | G4 V2-014 (#15) theo thiết kế Fable; chấp nhận 5 mặc định OQ-1..OQ-5 (V1 ACL owner→owner, member→employee, viewer→employee read-only; grant gốc chỉ Owner của scope qua provisioning; nhánh `feature/GOGO-14-v2-agent-access`; đổi policy: digest cũ không đọc gì tới khi redeploy; deny receipt chỉ owner/admin scope đọc) | dòng 7 |
 | 2026-11-21 | R02: giới hạn ≤20 lượt gọi model **mỗi lượt chạy** (phương án A), trần OpenRouter $5 cho cả cửa sổ; lượt trước quyết định (tổng >20) được chấp nhận | dòng 8 |
 | 2026-11-21 | `BRAIN_REAL_GATE0` là biến repo GitHub (không SSM); Owner duyệt trước có điều kiện: DEV bật `approved` khi #70 merge và #69 verdict clean, báo Owner khi bật; tắt = đổi giá trị hoặc xoá biến | dòng 9 |

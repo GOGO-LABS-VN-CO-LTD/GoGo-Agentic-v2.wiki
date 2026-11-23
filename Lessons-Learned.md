@@ -183,3 +183,10 @@ Source: decisions-log 2026-11-21, PRs #64–#83, issues #81/#82, review files in
 - **Root cause:** sandbox `workspace-write` cấm inspect process cha.
 - **Resolution:** DEV chạy lại `npm run check` trên host trước khi commit.
 - **Prevention:** coi 2 test runner-guard fail trong sandbox là môi trường; luôn có lượt check trên host.
+
+### LL-GIB-01 — QEMU 8.2 không nhận `serial=` trên `-drive` khi `format=raw`
+- **Symptom:** build guest thật lần đầu (run 45110972583 @9ffb67b) chết ngay ở bước provision: `Block format 'raw' does not support the option 'serial'`; log lại ghi "124 = timeout after 3000s".
+- **Root cause:** builder truyền thuộc tính device (`serial`) vào block backend `-drive ... if=virtio`. Unit/YAML test dùng fake qemu nên không bắt được. Thông báo lỗi gộp mọi exit code thành "timeout".
+- **Resolution:** gắn đĩa bằng `-drive if=none,id=X` + `-device virtio-blk-pci,drive=X,serial=…`; tách exit 124 với lỗi khởi động QEMU; test khoá dạng tham số (Sol, `bugfix/GOGO-82-guest-build-qemu-drive`).
+- **Evidence:** run 45110972583; `dev/handoffs/agentic-v2/guest-image-builder-mutants.log` mục "Real build fix 1".
+- **Prevention:** fake tool không thay lần chạy thật — theo directive 2026-11-23, builder chỉ tính QUALIFYING sau build thật. Kiểm tham số QEMU theo đúng bản trên runner.

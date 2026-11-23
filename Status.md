@@ -1,6 +1,31 @@
 # Status
 
-Trạng thái tại 2026-11-23. `origin/develop` = `c9d7ccf` (#103).
+Trạng thái tại 2026-11-23 ~11:30 ICT. `origin/develop` = `9ffb67b` (#110). Handoff phiên: [[Session-Handoff-20261123]].
+
+## Luật mới (Owner directive 2026-11-23)
+- Cognee bắt buộc; A3 phải 33/33 PASS thật. Mock/synthetic không tính qualification.
+- Status chỉ: NOT_STARTED / IMPLEMENTING / INTEGRATED / QUALIFYING / BLOCKED / ACCEPTED. DONE = DoD + bằng chứng thật + Owner acceptance.
+- **Không merge nếu Owner chưa duyệt.** Sol code, Astra SA/review/SA-fix.
+- Gap matrix + critical path: [[Directive-Gap-20261123]].
+
+## Merge 2026-11-23 (sau R0)
+| PR | Nội dung | Merge | Trạng thái |
+| --- | --- | --- | --- |
+| #111 | C1 closed Brain ports | `b5bdb09` | chỉ fail-closed safety |
+| #113 | G4 S6a-2 snapshot store + migration 0032 (CODEOWNER ký sha256 `ddbd9823…`) | squash | INTEGRATED (slice) |
+| #110 | Guest image builder | `9ffb67b` | IMPLEMENTING — build thật lần 1 fail (QEMU `serial` trên `-drive`), Sol sửa |
+
+## Đang mở
+| Việc | Trạng thái |
+| --- | --- |
+| Guest build fix (`bugfix/GOGO-82-guest-build-qemu-drive`) | Sol sửa → Astra review → Owner duyệt → dispatch lại |
+| #114 G4 S6a-1 | Astra SA fix xong (chưa commit); cần host check, CI, Owner ký lại CODEOWNER + duyệt merge |
+| PR-D G4 entry | Chưa bắt đầu; design R3.9 phải viết lại cho Cognee authenticated |
+
+## Kết quả audit directive
+- A3: 0/33 đủ điều kiện tại SHA (19 PASS lịch sử @066f5ed).
+- Trusted Admission: 0/8 receipt guest.
+- Isolated DEV tiếp tục; supervised pilot + production BLOCKED.
 
 ## Đã merge 2026-11-22 → 23
 
@@ -20,15 +45,6 @@ Trạng thái tại 2026-11-23. `origin/develop` = `c9d7ccf` (#103).
 | #108 | KVM probe (PASS: KVM usable, 6 GiB prealloc ok, headroom 986 MiB) | `ccba0f7` |
 | #109 | Guest run split + KVM step + download timeout | `8bcd300` |
 | #112 | CI job `v2` chạy trên Blacksmith | `af76f57` |
-
-## Đang mở
-
-| PR | Nội dung | Trạng thái |
-| --- | --- | --- |
-| #110 | Guest image builder | Astra (SA) sửa phần còn lại sau confirm |
-| #111 | C1 closed Brain ports | Astra (SA) sửa phần còn lại (guard bị nới F-06) |
-| #113 | G4 S6a-2 snapshot store + migration 0032 | Sol sửa vòng 1; cần Owner ký sha256 migration |
-| #114 | G4 S6a-1 authority + executions | Astra review vòng tìm; cần CODEOWNER |
 
 ## Rehearsal R0 (2026-11-23, mốc `c9d7ccf`)
 
