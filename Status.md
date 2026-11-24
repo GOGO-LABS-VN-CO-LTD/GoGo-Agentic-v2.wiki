@@ -10,7 +10,7 @@ Trạng thái tại 2026-11-24 ~21:30 ICT. `origin/develop` = `1fdd06d` (#125). 
 
 ## Điểm nhấn hôm nay
 - **Guest image build 7: 8/8 PASS, kernel -151, A6 6341 → 3537, đã upload R2, sha256 tự đo khớp.** Chi tiết: [[Guest-Image-Acceptance-Build7]]. **Chưa pin** (`guest-image.json` = `null` trên develop). Owner đã ký B1–B7 + chấp nhận A6 phần dư; PR pin chờ host check, review, **lệnh merge riêng của Owner**.
-- Kiểm định chất lượng 12 PR: CI xanh 12/12, phê duyệt Owner đủ; **#120 (vòng tìm), #121, #122 thiếu hồ sơ review độc lập** ([[Quality-Audit-20261124]]).
+- Kiểm định chất lượng 12 PR: CI xanh 12/12, phê duyệt Owner đủ. #120/#121/#122 thiếu vòng xác nhận clean → Fable review sau merge: **không P0–P2**, 4 P3 ([[Quality-Audit-20261124]]).
 - Flake mới: [#126](https://github.com/GOGO-LABS-VN-CO-LTD/GoGo-Agentic-v2/issues/126) (race `BEGIN EXCLUSIVE` của #124 làm host check đỏ khi máy bận).
 
 ## Merge 2026-11-23 → 24 (sau R0)
@@ -55,4 +55,4 @@ Trước đó (2026-11-22 → 23): #94, #97–#113 như bảng cũ trong [[Direc
 | A6 CVE guest | 3537 Critical/High có fix, **Owner chấp nhận 2026-11-24** (3489 artifact CPE + 48 ngoài kernel) |
 
 ## Chờ Owner
-Lệnh merge PR pin · O-7 rollout · App key + ownerIds · O-3 · quyết D1 (inventory/custodian/baseline 0033) · ký authorizer BR-20 + Gate 0 · phiên cô lập A3 (D-11, Lane C D-10) · Telegram/repo/CLI cho Golden · (tuỳ chọn) Fable đọc lại #120/#121/#122.
+Lệnh merge PR pin · O-7 rollout · App key + ownerIds · O-3 · quyết D1 (inventory/custodian/baseline 0033) · ký authorizer BR-20 + Gate 0 · phiên cô lập A3 (D-11, Lane C D-10) · Telegram/repo/CLI cho Golden.

@@ -12,14 +12,14 @@ Phạm vi: 12 PR đã merge sau R0 (#114–#125), develop tip `1fdd06d`. Phươn
 | #117 | brain-real approval preflight (#82 S5) | `2a5e373` | ✅ 45234755448 | ✅ | Astra tìm + xác nhận + SA-fix; Fable |
 | #118 | A3 S3/S4 candidate cases | `793a528` | ✅ 45238380908 | ✅ | Astra tìm + xác nhận + SA-fix |
 | #119 | A3 S5 dormant Temporal control | `6dfa387` | ✅ 45236569449 | ✅ | Astra tìm + xác nhận + SA-fix |
-| #120 | guest.sh runuser path + failure status | `dbd62c3` | ✅ 45222665479 | ✅ | Astra **xác nhận + SA-fix** (không có file vòng tìm riêng) |
-| #121 | guest self-acceptance gates (tmpdir, git fixture) | `9211a6f` | ✅ 45258664617 | ✅ | **KHÔNG TÌM THẤY** |
-| #122 | brain-preflight tests git fixture | `154ba2c` | ✅ 45297704614 | ✅ | **KHÔNG TÌM THẤY** |
+| #120 | guest.sh runuser path + failure status | `dbd62c3` | ✅ 45222665479 | ✅ | Astra xác nhận CR @e45d010 → Astra sửa; **không có xác nhận clean trên nội dung merge** · Fable sau merge: không P0–P2, P3 R-01/R-02 |
+| #121 | guest self-acceptance gates (tmpdir, git fixture) | `9211a6f` | ✅ 45258664617 | ✅ | Vòng tìm CR @ab8b6cb → sửa; **không vòng xác nhận** · Fable sau merge: không P0–P2, P3 R-03 |
+| #122 | brain-preflight tests git fixture | `154ba2c` | ✅ 45297704614 | ✅ | Vòng tìm CR @82fd131 → sửa; **không vòng xác nhận** · Fable sau merge: không P0–P2, P3 R-04 |
 | #123 | A-06 registry revoke survives restore (0034) | `125d9b3` | ✅ 45325768697 | ✅ ký CODEOWNER sha `015b7e78…` | Fable r1+r2; Astra SA-fix |
 | #124 | launcher credential delivery rootless (ADR 0005) | `5898894` | ✅ 45375273979 | ✅ ký ADR sha `70707a74…` | Fable r1+r2; Astra SA-fix |
 | #125 | guest kernel -151 pin, purge -147 | `1fdd06d` | ✅ 45406676446 | ✅ "Làm đi" | Astra r1 + r2 (CR ×2) → Astra SA-fix → Fable tìm (clean) + Fable xác nhận delta (clean) |
 
-**Phát hiện kiểm định 1 (mở):** #120 (vòng tìm), #121, #122 không có hồ sơ review độc lập trong handoffs. Cả ba là sửa test/fixture/`guest.sh`, merge theo phê duyệt của Owner và có bằng chứng FAIL-before/PASS-after từ chẩn đoán Opus (`guest-diag-mutants.log`), nhưng điều kiện "review độc lập" của `execution-policy.md` §6 **không được chứng minh bằng hồ sơ**. Không bù ngầm: nếu Owner muốn, Fable đọc lại delta ba PR này.
+**Phát hiện kiểm định 1 (đã đính chính + đã bù):** Bản đầu trang này ghi "#121, #122 không tìm thấy hồ sơ review" — **sai**: hồ sơ có, dưới tên khác. Sự thật: #120, #121, #122 đều có vòng review ra `changes-required`, finding đã sửa, nhưng **không có vòng xác nhận `clean` trên nội dung đã merge**. Owner chọn bù: Fable review độc lập sau merge 2026-11-24 → **không P0–P2, không làm yếu ranh giới guest**; 4 P3 (R-01 `accept.ts:42` danh sách step viết tay; R-02 thiếu test trong guest rằng `admission` không ghi được `/dev/ttyS1`; R-03 nhánh cờ fixture không có test; R-04 comment "tracked" sai). Owner đã duyệt policy path cả ba PR theo pin head (decisions-log). Hồ sơ: `dev/handoffs/agentic-v2/fable-postmerge-120-122.md`.
 
 ## 2. Bằng chứng đo lại trực tiếp
 
@@ -40,6 +40,7 @@ Phạm vi: 12 PR đã merge sau R0 (#114–#125), develop tip `1fdd06d`. Phươn
 | Sol tự ghi "Fable review clean" (tự khai, không có hồ sơ) | Coi vô hiệu; chạy Fable thật |
 | DEV nói "không có kernel -151 trong snapshot" (chỉ đọc một pocket, sắp xếp chữ) | Opus kiểm lại đúng, DEV đính chính, đổi pin sang -151 |
 | `decisions-log.md` ghi sai chỗ (cuối file, trong khi file xếp mới nhất lên đầu) | Đã chuyển lên đầu, bản sao lưu giữ |
+| DEV kết luận sai "#121/#122 không có hồ sơ review" (tìm theo tên file) | Fable tìm ra hồ sơ; đính chính tại §1 |
 | Astra ghi log mutant vào worktree (sẽ không được commit) | DEV chuyển sang handoffs trước khi commit |
 | Host check đỏ 2 lần do flake #124 ([#126](https://github.com/GOGO-LABS-VN-CO-LTD/GoGo-Agentic-v2/issues/126)) | Chứng minh flake (đỏ 6/12 dưới tải, 6/6 chạy riêng), chạy lại khi máy rảnh, ghi trung thực vào PR |
 | Pin PR: test lock đỏ vì `npmLocks` lỗi thời | Sửa đúng 1 trường theo lock đã resolve của build, so sánh `a == resolved` |
@@ -54,4 +55,4 @@ Phạm vi: 12 PR đã merge sau R0 (#114–#125), develop tip `1fdd06d`. Phươn
 
 ## 5. Kết luận kiểm định
 
-Mã đã merge: CI xanh, bằng chứng thực đo khớp báo cáo. Nghiệm thu: **chưa ACCEPTED** theo directive (cần receipt guest per-PR sau pin, A3 33/33 thật, Golden). Hai điều Owner nên biết: ba PR guest-fix thiếu hồ sơ review độc lập, và flake #126 làm host check bất ổn khi máy bận.
+Mã đã merge: CI xanh, bằng chứng thực đo khớp báo cáo. Nghiệm thu: **chưa ACCEPTED** theo directive (cần receipt guest per-PR sau pin, A3 33/33 thật, Golden). Ba PR guest-fix đã được bù review độc lập (không P0–P2, 4 P3 chờ một PR dọn); flake #126 đã có quyết định SA (sửa launcher), Sol đang sửa.
