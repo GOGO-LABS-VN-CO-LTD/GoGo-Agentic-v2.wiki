@@ -13,3 +13,6 @@
 - [[Rehearsal-R0]]
 - [[Directive-Gap-20261123]]
 - [[Session-Handoff-20261123]]
+- [[Guest-Image-Acceptance-Build7]]
+- [[Quality-Audit-20261124]]
+- [[Remaining-Tasks-20261124]]

@@ -1,69 +1,58 @@
 # Status
 
-Trạng thái tại 2026-11-23 ~11:30 ICT. `origin/develop` = `9ffb67b` (#110). Handoff phiên: [[Session-Handoff-20261123]].
+Trạng thái tại 2026-11-24 ~21:30 ICT. `origin/develop` = `1fdd06d` (#125). Handoff phiên: [[Session-Handoff-20261123]] (cũ; phiên hiện tại ghi ở đây và [[Quality-Audit-20261124]]).
 
-## Luật mới (Owner directive 2026-11-23)
+## Luật hiện hành (Owner directive 2026-11-23)
 - Cognee bắt buộc; A3 phải 33/33 PASS thật. Mock/synthetic không tính qualification.
 - Status chỉ: NOT_STARTED / IMPLEMENTING / INTEGRATED / QUALIFYING / BLOCKED / ACCEPTED. DONE = DoD + bằng chứng thật + Owner acceptance.
-- **Không merge nếu Owner chưa duyệt.** Sol code, Astra SA/review/SA-fix.
-- Gap matrix + critical path: [[Directive-Gap-20261123]].
+- **Không merge nếu Owner chưa duyệt.** Opus và Sol code, Astra SA/review/SA-fix, Fable review security (phân vai 2026-11-23). Review: một vòng tìm → sửa → một vòng xác nhận → Astra sửa phần dư, không vòng ba.
+- Gap matrix + critical path: [[Directive-Gap-20261123]]. Thống kê task còn lại: [[Remaining-Tasks-20261124]].
 
-## Merge 2026-11-23 (sau R0)
+## Điểm nhấn hôm nay
+- **Guest image build 7: 8/8 PASS, kernel -151, A6 6341 → 3537, đã upload R2, sha256 tự đo khớp.** Chi tiết: [[Guest-Image-Acceptance-Build7]]. **Chưa pin** (`guest-image.json` = `null` trên develop). Owner đã ký B1–B7 + chấp nhận A6 phần dư; PR pin chờ host check, review, **lệnh merge riêng của Owner**.
+- Kiểm định chất lượng 12 PR: CI xanh 12/12, phê duyệt Owner đủ; **#120 (vòng tìm), #121, #122 thiếu hồ sơ review độc lập** ([[Quality-Audit-20261124]]).
+- Flake mới: [#126](https://github.com/GOGO-LABS-VN-CO-LTD/GoGo-Agentic-v2/issues/126) (race `BEGIN EXCLUSIVE` của #124 làm host check đỏ khi máy bận).
+
+## Merge 2026-11-23 → 24 (sau R0)
 | PR | Nội dung | Merge | Trạng thái |
 | --- | --- | --- | --- |
-| #111 | C1 closed Brain ports | `b5bdb09` | chỉ fail-closed safety |
-| #113 | G4 S6a-2 snapshot store + migration 0032 (CODEOWNER ký sha256 `ddbd9823…`) | squash | INTEGRATED (slice) |
-| #114 | G4 S6a-1 credential verifier + permission path (CODEOWNER ký `50343d3`; S6A1-F-02 P1 đóng) | `cdfe289` | INTEGRATED (slice), chưa nối root |
-| #110 | Guest image builder | `9ffb67b` | IMPLEMENTING — build thật lần 1 fail (QEMU `serial` trên `-drive`), Sol sửa |
+| #114 | G4 S6a-1 credential verifier + permission path | `cdfe289` | INTEGRATED (slice), chưa nối root |
+| #115 | guest build: QEMU drive serial | `1c88235` | sửa lỗi build |
+| #116 | G4 PR-D D1 brain provider registry (0033) | `4854514` | INTEGRATED (slice); D1 admission vẫn **đóng** |
+| #117 | brain-real approval preflight (#82 S5) | `2a5e373` | INTEGRATED |
+| #118 | A3 S3/S4 candidate cases | `793a528` | dormant, chưa receipt |
+| #119 | A3 S5 dormant Temporal control | `6dfa387` | dormant; BR-20 vẫn BLOCKED (authorizer chưa có) |
+| #120 | guest.sh runuser path + failure status | `dbd62c3` | sửa lỗi guest |
+| #121 | guest self-acceptance gates (tmpdir, git fixture) | `9211a6f` | sửa lỗi guest |
+| #122 | brain-preflight tests git fixture | `154ba2c` | sửa test |
+| #123 | A-06 registry revoke survives restore (0034, recovery/033) | `125d9b3` | INTEGRATED (slice); D1 admission vẫn đóng |
+| #124 | launcher credential delivery rootless (ADR 0005) | `5898894` | INTEGRATED; rootless chứng minh trong guest, Docker Desktop chưa |
+| #125 | guest kernel -151 pin, purge -147 | `1fdd06d` | build 7 8/8 |
+
+Trước đó (2026-11-22 → 23): #94, #97–#113 như bảng cũ trong [[Directive-Gap-20261123]] (A3 S10 root, TA S3/S4, G4 S4b/S5/S6a-2, G5 slice 1/2, KVM probe, builder #110, …).
 
 ## Đang mở
 | Việc | Trạng thái |
 | --- | --- |
-| Guest build fix PR #115 (`bugfix/GOGO-82-guest-build-qemu-drive`) | Astra review 1: F-01 P3 (thông báo exit code); Sol đang sửa → confirm → Owner duyệt policy + merge → dispatch lại |
-| PR-D G4 entry + Cognee có xác thực | Astra thiết kế Rev 4.0 xong (D1–D5); Sol đang code D1 (registry + migration ≥0033, `feature/GOGO-15-prd-d1-registry`) |
+| PR pin guest image (`feature/GOGO-82-pin-guest-image`: `guest-image.json` + `npmLocks` theo lock đã resolve) | host check chạy, sau đó review, **Owner merge** |
+| #126 flake launcher | issue mở, chờ SA quyết retry hay sửa test |
+| BR-20 authorizer Temporal | Owner chọn custom authorizer; thiết kế Astra chưa có |
+| PR-D D2–D5, A3 S6–S9/S11, TA S6/S7 | chưa bắt đầu ([[Remaining-Tasks-20261124]]) |
 
-## Kết quả audit directive
-- A3: 0/33 đủ điều kiện tại SHA (19 PASS lịch sử @066f5ed).
-- Trusted Admission: 0/8 receipt guest.
-- Isolated DEV tiếp tục; supervised pilot + production BLOCKED.
+## Kết quả audit directive (số hiện tại)
+- A3: **0/33** đủ điều kiện (19 PASS lịch sử @066f5ed không tính).
+- Trusted Admission: **0/8** receipt guest (image sẵn sàng, chờ pin merge).
+- Golden Scenario: chưa PASS E2E. Isolated DEV tiếp tục; supervised pilot + production BLOCKED.
+- GO/NO-GO R0 chưa đổi: DEV cô lập **GO** · pilot **NO-GO** · cutover **NO-GO**.
 
-## Đã merge 2026-11-22 → 23
-
-| PR | Nội dung | Merge |
-| --- | --- | --- |
-| #94 | A3 S10 production reasoning root + durable Brain audit | `6d54107` |
-| #97 | Trusted admission S3 ledger + publisher | `905bbaa` |
-| #98 | G5 #18 slice 1 — CLI process lifecycle (dormant) | `a752b0f` |
-| #99 | G4 S4b — policy cho Effects/Reasoning | `63f35b8` |
-| #100 | Trusted admission S4 — shadow E2E, docs-only skip, master invalidation, sweep hằng ngày | `b611a6b` |
-| #101 | G4 S5 — RLS matrix 2.728 ô, GATE_CASES 52/52 operation | `49cbfb5` |
-| #102 | A3 S2 — side-door, JWT fixture (D-3), cleanup, BR-18 (dormant) | `a76bb0e` |
-| #103 | G5 #19 slice 2 — worktree lease (dormant), shard `integration-g5-workspace` | `c9d7ccf` |
-| #104 | Runner job guard (R03-SEC-01b) | `3d8e60b` |
-| #105 | Trusted admission producer identity per event (TA-NEW-01/01b) | `87ef996` |
-| #106, #107 | Docs (host controls; ADR 0001/0004 citations) | `2682140`, `df552e7` |
-| #108 | KVM probe (PASS: KVM usable, 6 GiB prealloc ok, headroom 986 MiB) | `ccba0f7` |
-| #109 | Guest run split + KVM step + download timeout | `8bcd300` |
-| #112 | CI job `v2` chạy trên Blacksmith | `af76f57` |
-
-## Rehearsal R0 (2026-11-23, mốc `c9d7ccf`)
-
-- Baseline: 8/8 suite CI exact SHA xanh, 1042 pass / 0 fail, PostgreSQL + Temporal + Docker thật (run 45049461704).
-- Integration matrix 9 luồng: 2 PASS (E3), 1 PARTIAL, 6 BLOCKED.
-- Golden Scenario: **không PASS E2E** — bước 3, 5 PASS ở biên; bước 6 EXPECTED_DENY (`submitExecution` → `policy_unavailable`); bước 7, 8 NOT_IMPLEMENTED; còn lại BLOCKED vì thiếu production composition root.
-- GO/NO-GO: Isolated DEV **GO** · Owner-supervised pilot **NO-GO** · Full cutover **NO-GO**.
-- Điểm: code quality 9.5/10 · production readiness 5.5/10.
-- Báo cáo đầy đủ: [[Rehearsal-R0]] · Evidence: [[Evidence]].
-
-## Security (audit P0/P1 2026-11-22 + cập nhật)
-
+## Security
 | Finding | Trạng thái |
 | --- | --- |
-| CI-62-01 / CI-71-01 | P1 mở — trusted admission chạy live shadow E2E (#107); còn guest pin, App key + ownerIds, O-3 |
-| R03-SEC-01 | P2 mở — chờ #82 S5 (sau O-7) |
-| R03-SEC-01b | **CLOSED — VERIFIED** (group restriction, canary âm, hook, A1/A1b/A3) |
-| X-01 (agent = admin Owner) | P1 mở — kế hoạch O-7 đã chốt, chờ rollout |
+| CI-62-01 / CI-71-01 | P1 mở — còn pin merge + smoke, App key + ownerIds, O-3 |
+| R03-SEC-01 | P2 mở — S5 preflight đã merge (#117), chờ đóng theo bằng chứng |
+| R03-SEC-01b | **CLOSED — VERIFIED** |
+| X-01 (agent = admin Owner) | P1 mở — chờ O-7 rollout |
+| A6 CVE guest | 3537 Critical/High có fix, **Owner chấp nhận 2026-11-24** (3489 artifact CPE + 48 ngoài kernel) |
 
 ## Chờ Owner
-
-O-7 rollout · ký bước B guest image · CODEOWNER #114 + migration 0032 · capture container A3 (D-11) · tiêu chí pilot OD đã chốt (OD-4 O-3 trước S1, OD-5 Brain hẹp, C1 tới 2026-12-31).
+Lệnh merge PR pin · O-7 rollout · App key + ownerIds · O-3 · quyết D1 (inventory/custodian/baseline 0033) · ký authorizer BR-20 + Gate 0 · phiên cô lập A3 (D-11, Lane C D-10) · Telegram/repo/CLI cho Golden · (tuỳ chọn) Fable đọc lại #120/#121/#122.

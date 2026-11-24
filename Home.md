@@ -14,9 +14,9 @@ Viết lại production của GoGo-Agentic bằng strict TypeScript: lý luận 
 | Issue | 40 task, 8 nhóm (G1–G8), Epic #1; task V2-0nn = issue #(nn+1) |
 | Release verdict | **NOT PRODUCTION READY** (ADR 0001, 0004) |
 
-## Giai đoạn hiện tại (2026-11-21)
+## Giai đoạn hiện tại (2026-11-24)
 
-Đã merge: G1–G3, R02 (#55), Gate 0 (ký lại 6 GiB), CI Temporal (#71/#72/#76), brain-real control (#73/#77/#78/#79), R03 part 1 (#64). Đang làm: R03 adapter #69, 2b #75, G4 #74, trusted admission. 12 dòng brain-real BLOCKED theo dõi ở #81. Chi tiết ở [[Status]].
+develop `1fdd06d`. Guest image build 7 đạt 8/8 (kernel -151, CVE 6341 → 3537), chưa pin. Còn: A3 0/33, Trusted Admission 0/8 receipt, Golden chưa PASS; **NOT PRODUCTION READY**. Chi tiết: [[Status]] · [[Guest-Image-Acceptance-Build7]] · [[Quality-Audit-20261124]] · [[Remaining-Tasks-20261124]].
 
 ## Cách dùng wiki
 
