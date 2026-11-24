@@ -51,3 +51,11 @@ Egress của brain-real là local-only; chỉ tải một lần artifact đã du
 
 ---
 Cập nhật lần cuối: 2026-11-21 · Nguồn: `docs/reasoning.md` (repo V2), `STATE.md`, `gate0/report-20261121T022238Z.md`, `review-pr73.out`, `dev/policy/decisions-log.md`
+
+## Guest image pin: rollback (từ 2026-11-24, pin `7a51eab`)
+
+- Pin hiện tại: `tools/trusted-admission/guest-image.json` = image build 7 (`f5e69b4d…0d25`). Executor boot guest KVM cho PR có slot roster.
+- Rollback: PR đặt lại `guest-image.json` = `null` → `requireGuestImage` throw trước khi fetch object ứng viên, executor bỏ bước KVM/apt; fail-closed như trước pin.
+- **Bẫy (Fable P3):** PR rollback chạm `tools/**` nên chính nó cũng nhận roster và phải boot image đang pin trên develop. Nếu lý do rollback là image hỏng hoặc URL chết, admission của PR rollback sẽ fail → lối ra duy nhất là **Owner bypass** branch protection cho đúng PR đó. Ghi lý do và SHA khi bypass.
+- PR đổi `package-lock.json` sau pin: test lock và `npm ci --offline` trong guest fail cho tới khi build + pin image mới (đúng thiết kế, fail-closed). Quy trình: dispatch `guest-image-build.yml` trên develop có lock mới (hoặc `extra_lock_sha`), ký B, PR pin mới.
+

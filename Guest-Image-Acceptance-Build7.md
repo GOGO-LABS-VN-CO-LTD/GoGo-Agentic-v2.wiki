@@ -1,6 +1,6 @@
 # Guest image — nghiệm thu build 7
 
-Cập nhật 2026-11-24. Run `45406771621` trên develop `1fdd06dbd4d9ba80642039ad8f7bf25a03c14aef`. **Trạng thái: image ĐÃ BUILD + CHỨNG MINH self-acceptance 8/8; CHƯA PIN** (`guest-image.json` vẫn `null` trên develop; PR pin chờ lệnh merge của Owner). Theo directive 2026-11-23 đây là IMPLEMENTING/QUALIFYING, **chưa ACCEPTED**: nghiệm thu thật là 8 receipt guest per-PR sau khi pin.
+Cập nhật 2026-11-24. Run `45406771621` trên develop `1fdd06dbd4d9ba80642039ad8f7bf25a03c14aef`. **Trạng thái: image ĐÃ BUILD + CHỨNG MINH self-acceptance 8/8; ĐÃ PIN** (PR #127 merge `7a51eab`, Fable clean, Fable cũng tự tải lại và đo sha khớp). Theo directive 2026-11-23 đây là IMPLEMENTING/QUALIFYING, **chưa ACCEPTED**: nghiệm thu thật là 8 receipt guest per-PR sau khi pin.
 
 ## 1. Image
 

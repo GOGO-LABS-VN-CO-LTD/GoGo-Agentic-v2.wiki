@@ -9,7 +9,7 @@ Trạng thái tại 2026-11-24 ~21:30 ICT. `origin/develop` = `1fdd06d` (#125). 
 - Gap matrix + critical path: [[Directive-Gap-20261123]]. Thống kê task còn lại: [[Remaining-Tasks-20261124]].
 
 ## Điểm nhấn hôm nay
-- **Guest image build 7: 8/8 PASS, kernel -151, A6 6341 → 3537, đã upload R2, sha256 tự đo khớp.** Chi tiết: [[Guest-Image-Acceptance-Build7]]. **Chưa pin** (`guest-image.json` = `null` trên develop). Owner đã ký B1–B7 + chấp nhận A6 phần dư; PR pin chờ host check, review, **lệnh merge riêng của Owner**.
+- **Guest image build 7: 8/8 PASS, kernel -151, A6 6341 → 3537, đã upload R2, sha256 tự đo khớp.** Chi tiết: [[Guest-Image-Acceptance-Build7]]. **ĐÃ PIN**: PR #127 merge `7a51eab` (Fable clean @f0d0281, CI 11/11). Executor từ giờ boot guest thật; lần admission per-PR đầu tiên = smoke (chưa chạy). Rollback: [[Runbooks]].
 - Kiểm định chất lượng 12 PR: CI xanh 12/12, phê duyệt Owner đủ. #120/#121/#122 thiếu vòng xác nhận clean → Fable review sau merge: **không P0–P2**, 4 P3 ([[Quality-Audit-20261124]]).
 - Flake mới: [#126](https://github.com/GOGO-LABS-VN-CO-LTD/GoGo-Agentic-v2/issues/126) (race `BEGIN EXCLUSIVE` của #124 làm host check đỏ khi máy bận).
 
@@ -34,14 +34,16 @@ Trước đó (2026-11-22 → 23): #94, #97–#113 như bảng cũ trong [[Direc
 ## Đang mở
 | Việc | Trạng thái |
 | --- | --- |
-| PR pin guest image (`feature/GOGO-82-pin-guest-image`: `guest-image.json` + `npmLocks` theo lock đã resolve) | host check chạy, sau đó review, **Owner merge** |
-| #126 flake launcher | issue mở, chờ SA quyết retry hay sửa test |
+| #127 pin guest image | **MERGED `7a51eab`**; chờ receipt guest per-PR đầu tiên |
+| G4 PR-D D2 | Sol dừng: cần migration mới (credential issuance); Astra đang chốt thiết kế; sau đó CODEOWNER ký SQL |
+| A3 BR-20 authorizer PR1 (oracle probe + FAIL-before stock) | Sol đang code |
+| #126 flake | Astra quyết sửa `CredentialInventory` (retry có giới hạn); Sol đang sửa |
 | BR-20 authorizer Temporal | Owner chọn custom authorizer; thiết kế Astra chưa có |
 | PR-D D2–D5, A3 S6–S9/S11, TA S6/S7 | chưa bắt đầu ([[Remaining-Tasks-20261124]]) |
 
 ## Kết quả audit directive (số hiện tại)
 - A3: **0/33** đủ điều kiện (19 PASS lịch sử @066f5ed không tính).
-- Trusted Admission: **0/8** receipt guest (image sẵn sàng, chờ pin merge).
+- Trusted Admission: **0/8** receipt guest (image đã pin `7a51eab`; receipt đầu tiên sẽ đến từ PR kế tiếp có slot roster).
 - Golden Scenario: chưa PASS E2E. Isolated DEV tiếp tục; supervised pilot + production BLOCKED.
 - GO/NO-GO R0 chưa đổi: DEV cô lập **GO** · pilot **NO-GO** · cutover **NO-GO**.
 
@@ -55,4 +57,4 @@ Trước đó (2026-11-22 → 23): #94, #97–#113 như bảng cũ trong [[Direc
 | A6 CVE guest | 3537 Critical/High có fix, **Owner chấp nhận 2026-11-24** (3489 artifact CPE + 48 ngoài kernel) |
 
 ## Chờ Owner
-Lệnh merge PR pin · O-7 rollout · App key + ownerIds · O-3 · quyết D1 (inventory/custodian/baseline 0033) · ký authorizer BR-20 + Gate 0 · phiên cô lập A3 (D-11, Lane C D-10) · Telegram/repo/CLI cho Golden.
+O-7 rollout · App key + ownerIds · O-3 · quyết D1 (inventory/custodian/baseline 0033) · ký authorizer BR-20 + Gate 0 · phiên cô lập A3 (D-11, Lane C D-10) · Telegram/repo/CLI cho Golden.
