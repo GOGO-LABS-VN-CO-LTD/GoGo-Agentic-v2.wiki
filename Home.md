@@ -18,6 +18,8 @@ Viết lại production của GoGo-Agentic bằng strict TypeScript: lý luận 
 
 develop `1fdd06d`. Guest image build 7 đạt 8/8 (kernel -151, CVE 6341 → 3537), chưa pin. Còn: A3 0/33, Trusted Admission 0/8 receipt, Golden chưa PASS; **NOT PRODUCTION READY**. Chi tiết: [[Status]] · [[Guest-Image-Acceptance-Build7]] · [[Quality-Audit-20261124]] · [[Remaining-Tasks-20261124]].
 
+**2026-12-05 · Chạy thử G5 pilot trên Mac mini:** tới canary rehearsal của prep; chưa chạy được task. Blocker #364/#365/#366. Chi tiết: [[G5-Pilot-Trial-20261205]].
+
 ## Cách dùng wiki
 
 | Cần biết | Trang |

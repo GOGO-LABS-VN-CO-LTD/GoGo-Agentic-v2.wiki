@@ -190,3 +190,34 @@ Source: decisions-log 2026-11-21, PRs #64–#83, issues #81/#82, review files in
 - **Resolution:** gắn đĩa bằng `-drive if=none,id=X` + `-device virtio-blk-pci,drive=X,serial=…`; tách exit 124 với lỗi khởi động QEMU; test khoá dạng tham số (Sol, `bugfix/GOGO-82-guest-build-qemu-drive`).
 - **Evidence:** run 45110972583; `dev/handoffs/agentic-v2/guest-image-builder-mutants.log` mục "Real build fix 1".
 - **Prevention:** fake tool không thay lần chạy thật — theo directive 2026-11-23, builder chỉ tính QUALIFYING sau build thật. Kiểm tham số QEMU theo đúng bản trên runner.
+
+### LL-G5-01 — Gate check ném EROFS trên `/` của macOS (2026-12-05)
+- **Symptom:** pilot prep trên Mac mini chết `EROFS: read-only file system, access '/'` tại `pilotOwnerGateOpen`.
+- **Root cause:** kiểm runtime-không-ghi-được đi tới `/`; volume hệ thống macOS sealed trả `EROFS`, code chỉ coi `EACCES/EPERM` là không ghi được.
+- **Resolution:** #347 → PR #348 (`b7b0432`) coi `EROFS` như không ghi được; xác nhận trên host (gate PASS).
+- **Evidence:** [[G5-Pilot-Trial-20261205]].
+- **Prevention:** mọi phép kiểm quyền ghi đi lên tới `/` phải xử lý `EROFS`; chạy thử trên macOS thật trước khi tin fixture.
+
+### LL-G5-02 — Reset DB làm mất namespace Temporal (2026-12-05)
+- **Symptom:** prep `5 NOT_FOUND: Namespace g5-pilot is not found` sau commission PASS.
+- **Root cause:** reset pilot DB xoá persistence Temporal; commission không đăng ký lại namespace.
+- **Resolution:** `g5-namespace.sh` (idempotent, retention 30 ngày).
+- **Prevention:** commission/doctor phải kiểm và tạo namespace; thêm vào checklist reset.
+
+### LL-G5-03 — Kit chờ thứ không ai tạo được (canary live, evidence issuer) (2026-12-05)
+- **Symptom:** prep chờ "lượt launcher canary thật" 180s rồi BLOCKED; audit tìm thêm bước issuer cần evidence độc lập không có công cụ.
+- **Root cause:** runbook mô tả bằng chứng cần có nhưng release/kit không có entrypoint sinh ra nó (critic thật luôn chạy Claude CLI).
+- **Resolution:** #364 canary mode; kit `g5-issuer-evidence.mjs`, `g5-run-pilot.sh`.
+- **Prevention:** audit tĩnh toàn bộ chuỗi (mỗi điều kiện → entrypoint → file:line) trước lần chạy host đầu tiên.
+
+### LL-G5-04 — colima/docker nuốt stdin của heredoc SSH (2026-12-05)
+- **Symptom:** `g5-g5rt-nomount.sh` dừng im lặng ngay sau `colima start`, các bước kiểm sau không chạy.
+- **Root cause:** script chạy qua `ssh … 'bash -s' <<EOF`; `colima` đọc stdin và tiêu thụ phần còn lại của script.
+- **Resolution:** chạy phần còn lại riêng; thêm `</dev/null` cho colima/docker trong script.
+- **Prevention:** mọi lệnh trong heredoc SSH có thể đọc stdin phải `</dev/null`, hoặc scp file rồi chạy.
+
+### LL-G5-05 — Lệnh approve TA bắt buộc `ttl_hours` (2026-12-05)
+- **Symptom:** run publish approve thất bại `Invalid input: expected string, received undefined` ở `ttl_hours`.
+- **Root cause:** workflow ghi `ttl_hours` không bắt buộc nhưng publisher schema yêu cầu.
+- **Resolution:** chạy lại với `-f ttl_hours=24`.
+- **Prevention:** lệnh approve gửi Owner luôn kèm `ttl_hours`; sửa mô tả workflow cho khớp schema.
