@@ -20,6 +20,8 @@ develop `1fdd06d`. Guest image build 7 đạt 8/8 (kernel -151, CVE 6341 → 353
 
 **2026-12-05 · Chạy thử G5 pilot trên Mac mini:** tới canary rehearsal của prep; chưa chạy được task. Blocker #364/#365/#366. Chi tiết: [[G5-Pilot-Trial-20261205]].
 
+**2026-12-06 · Run Lifecycle / Durable Resume:** audit + thiết kế + báo cáo Owner — [[Run-Lifecycle-Report-20261206]].
+
 ## Cách dùng wiki
 
 | Cần biết | Trang |
