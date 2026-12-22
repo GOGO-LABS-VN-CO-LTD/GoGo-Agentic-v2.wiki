@@ -22,6 +22,8 @@ develop `1fdd06d`. Guest image build 7 đạt 8/8 (kernel -151, CVE 6341 → 353
 
 **2026-12-06 · Run Lifecycle / Durable Resume:** audit + thiết kế + báo cáo Owner — [[Run-Lifecycle-Report-20261206]].
 
+**2026-12-22 · End-user Workflow Audit & UAT Readiness:** NO-GO dùng hằng ngày; functional 43/100, L1/L2/live UAT/zero-operator 0%, 6 P0 + 2 P1 — [[UAT-Readiness-Audit-20261222]].
+
 ## Cách dùng wiki
 
 | Cần biết | Trang |
