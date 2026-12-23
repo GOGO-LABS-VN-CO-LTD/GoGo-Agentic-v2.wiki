@@ -45,3 +45,10 @@ Khoản mục sau không có dòng log riêng đã đọc: "Owner chọn Sengi c
 
 ---
 Cập nhật lần cuối: 2026-11-21 · Nguồn: `dev/policy/decisions-log.md` (dòng 5–15, 26–31, 43), `dev/handoffs/agentic-v2/STATE.md`
+
+## 2026-12-23 — Production Telegram flow first
+- Single objective: one production-like full flow via Telegram on the current Mac mini; Owner uses Telegram only; no operator kit per phase on the happy path.
+- Deferred (Owner-approved, not PASS, AC kept): clone/other Mac, independent-host qualification, cross-host migration, multi-host failover, kit refactor, kit framework/CI. Single-host recovery stays mandatory.
+- One-time delegation envelope; mini service issues short-lived grants/attest/GitHub tokens per Run; owner.key off the mini.
+- Intake: Owner opens an empty forum Topic per request; that Topic is the Goal Topic.
+- Legacy pilot run 6d442249 continues to terminal in parallel.
