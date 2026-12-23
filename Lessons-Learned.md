@@ -256,3 +256,10 @@ Source: decisions-log 2026-11-21, PRs #64–#83, issues #81/#82, review files in
 - **Resolution:** mã 3 thì dispatch CI draft (`ci.yml`, có label `ci:integration`) rồi xem lại; skip lần hai thì STOP. Không bao giờ gửi run skip sang SA-fix.
 - **Evidence:** `qgs.status`, run 50664038555, 50668477678.
 - **Prevention:** mỗi mã trả về của bước con phải có nhánh riêng; "không có bằng chứng" khác "đỏ".
+
+### LL-KIT-STDIN-01 — `sudo -u X node … /dev/stdin <<<…` lỗi EACCES trên macOS (2026-12-23)
+- **Symptom:** bước 1 successor (`g5-step1-snapshot.sh`) trên mini dừng `BLOCKED STOP B5` với `EACCES: permission denied, open '/dev/stdin'` tại `g5-successor-snapshot-ro.sh:48` (`sudo -Hu gogo-runtime node … b5-capture /dev/stdin <<<"$control"`).
+- **Root cause:** bash 3.2 (macOS) hiện thực here-string bằng file tạm 0600 thuộc user gọi (root). Mở lại đường dẫn `/dev/stdin` trên macOS kiểm quyền của file gốc, nên process đã đổi UID không mở được, dù fd 0 đã được kế thừa.
+- **Resolution:** `g5-pilot-successor.mjs` đọc thẳng fd 0 khi tham số là `/dev/stdin` (`fs.readFileSync(file === '/dev/stdin' ? 0 : file)`). Tái hiện local: bản cũ EACCES, bản mới OK; dry-run 28 PASS; lần chạy thứ hai trên mini PASS.
+- **Evidence:** `~/g5-step1-logs/step1-20261223T000504Z.log` (PASS), `night/kit553-stdin.diff`, `night/kit553-dryrun-stdin.log`, Astra `night/step1-astra.md` (F-15 P2 clean).
+- **Prevention:** qua ranh giới UID đọc fd 0, không mở lại `/dev/stdin`/`/dev/fd/N`; here-string bash 3.2 là file tạm nên không dùng cho secret (dùng pipe ẩn danh `3< <(printf %s "$X")`).
