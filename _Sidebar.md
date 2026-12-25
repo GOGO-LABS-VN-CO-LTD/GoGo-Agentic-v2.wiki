@@ -4,6 +4,7 @@
 - [[Status]]
 - [[UAT-Readiness-Audit-20261222]]
 - [[Owner-Decisions]]
+- [[G5 Budget Window & Runbook Requirements|G5-Budget-Window-and-Runbook-Requirements]]
 - [[Risks-and-Open-Items]]
 - [[Architecture]]
 - [[Designs]]

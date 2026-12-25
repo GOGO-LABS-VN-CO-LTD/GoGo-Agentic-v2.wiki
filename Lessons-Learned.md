@@ -263,3 +263,31 @@ Source: decisions-log 2026-11-21, PRs #64–#83, issues #81/#82, review files in
 - **Resolution:** `g5-pilot-successor.mjs` đọc thẳng fd 0 khi tham số là `/dev/stdin` (`fs.readFileSync(file === '/dev/stdin' ? 0 : file)`). Tái hiện local: bản cũ EACCES, bản mới OK; dry-run 28 PASS; lần chạy thứ hai trên mini PASS.
 - **Evidence:** `~/g5-step1-logs/step1-20261223T000504Z.log` (PASS), `night/kit553-stdin.diff`, `night/kit553-dryrun-stdin.log`, Astra `night/step1-astra.md` (F-15 P2 clean).
 - **Prevention:** qua ranh giới UID đọc fd 0, không mở lại `/dev/stdin`/`/dev/fd/N`; here-string bash 3.2 là file tạm nên không dùng cho secret (dùng pipe ẩn danh `3< <(printf %s "$X")`).
+
+### LL-G5-06 — Runbook hỏi mật khẩu từng bước (2026-12-25)
+- **Symptom:** rb8 archive hỏi sudo, mật khẩu reader hai lần và một chữ xác nhận cho mỗi bước; Owner phải ngồi chờ và gõ lại nhiều lần trong một lượt.
+- **Root cause:** mỗi runbook được thiết kế như một lệnh độc lập có prompt riêng; không có lớp điều phối giữ secret và kế hoạch cho cả chuỗi.
+- **Resolution:** entrypoint `g5-rb8-rb9-run-all.sh` hỏi mỗi secret một lần, giữ trong bộ nhớ, truyền qua fd3/fd4; một xác nhận `RUN-ALL` gắn với SHA-256 của kế hoạch; driver expect trả lời prompt theo bảng cho phép từng phiên.
+- **Evidence:** `night/rb8-oneentry*.diff`, review Astra `night/rb8-oneentry-review.md`, `night/rb8-oneentry-confirm.md`.
+- **Prevention:** yêu cầu "nhập một lần, tự chạy hết" là điều kiện bắt buộc trong brief của mọi kit Owner chạy ([[G5-Budget-Window-and-Runbook-Requirements]]).
+
+### LL-G5-07 — Gate archive giả định cả scope chưa có receipt (2026-12-25)
+- **Symptom:** rb8 archive-expired dừng `LEDGER_FAILED scopeRows=4 (cần 0)` dù nonce, proof, grants, epochs đều 0.
+- **Root cause:** SQL archive thêm điều kiện "cả scope không có caller receipt" chưa từng đối chiếu dữ liệu thật; B5 source read chỉ đếm theo proof. Scope có sẵn 4 receipt cũ.
+- **Resolution:** SA quyết bỏ `scopeRows==0` khỏi gate, giữ làm chẩn đoán; điều kiện an toàn là không có receipt nào cho nonce hoặc proof này.
+- **Evidence:** `night/rb8-20261225T065027Z-archive-expired.log`, `night/rb8-scoperows.md`.
+- **Prevention:** mỗi điều kiện của gate phải có nguồn (spec hoặc dữ liệu đo); in nguyên dòng ledger ra log để lần dừng sau tự giải thích được.
+
+### LL-G5-08 — Identity proof của Owner trên mini hết hạn giữa chừng (2026-12-25)
+- **Symptom:** rb8 reissue tới SUBMIT thì `BLOCKED owner_credential`.
+- **Root cause:** proof identity Owner ký ngày 18/12 có hạn ≤ 30 phút (`verifiedIdentity`, `tools/g5-pilot.ts:108`); kit không làm mới trước bước dùng nó.
+- **Resolution:** `g5-identity-refresh.sh` kiểm TTL trên đồng hồ mini và ký lại ngay trước bước cần; đo lại TTL caller sau khi cài identity.
+- **Evidence:** `night/rb8-20261225T020708Z-reissue.log`, review `night/rb8-ownerproof-review.md`.
+- **Prevention:** mọi proof có hạn ngắn phải được kiểm và làm mới tự động ngay trước bước dùng, không dựa vào lần ký trước.
+
+### LL-G5-09 — TMPDIR macOS là symlink, custody realpath thất bại (2026-12-25)
+- **Symptom:** signer dừng `AssertionError: Private path`.
+- **Root cause:** `TMPDIR=/var/folders/...` trỏ tới `/private/var/...`; kit .mjs kiểm `realpathSync(path) === path`.
+- **Resolution:** wrapper chuẩn hoá thư mục làm việc bằng `cd -P && pwd -P` ngay sau `mktemp`.
+- **Evidence:** `night/rb8-*-reissue.log` lần nonce f936d046.
+- **Prevention:** mọi đường dẫn tạm truyền vào kiểm custody phải là realpath.
