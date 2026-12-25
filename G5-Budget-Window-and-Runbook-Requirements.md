@@ -26,10 +26,10 @@ Entrypoint hiện tại: `g5-rb8-rb9-run-all.sh <manifest> <nonce hết hạn>` 
 | Ô | Ý nghĩa | Nguồn giá trị | Giá trị đã biết | Ràng buộc |
 | --- | --- | --- | --- | --- |
 | minutes | Độ dài window mới; bắt đầu từ max(bây giờ, lúc window trước kết thúc) | Owner chọn | đề xuất 1440 (24 h, khớp renew 86400 s) | kit: 180–1440 |
-| maxCalls | Số lượt gọi model tối đa trong window | `v2.reasoning_windows.max_calls` của window trước | mặc định prep là 5 (`g5-run-pilot-prep.sh:98`), chưa đọc từ DB | ≤ window trước nếu không có proof tăng do Owner ký; lớn hơn số call RUN đã dùng |
-| openRouterCapMicros | Trần chi phí OpenRouter của window | `v2.reasoning_windows.openrouter_cap_micros` của window trước | mặc định 425 984, chưa đọc từ DB | ≤ window trước; ≥ số đã tiêu của RUN; kit ≤ 5 000 000 |
-| accountMaxCalls | Trần số call gộp mọi RUN của account `pilot` | `v2.budget_accounts` (account_id `pilot`) | chưa biết (reader của kit chưa có quyền đọc) | Dòng đã có: phải bằng đúng, sai là `planning_account_conflict`. Chưa có: số nhập lần đầu thành trần cố định. Phải ≥ maxCalls |
-| accountCapMicros | Trần chi phí gộp của account `pilot` | như trên | chưa biết | như trên; ≥ openRouterCapMicros |
+| maxCalls | Số lượt gọi model tối đa trong window | `v2.reasoning_windows.max_calls` của window trước | đọc thật 2026-12-26: 5, RUN đã dùng 5 | ≤ window trước nếu không có proof tăng do Owner ký; lớn hơn số call RUN đã dùng |
+| openRouterCapMicros | Trần chi phí OpenRouter của window | `v2.reasoning_windows.openrouter_cap_micros` của window trước | đọc thật: 425 984, RUN đã tiêu 39 944 | ≤ window trước; ≥ số đã tiêu của RUN; kit ≤ 5 000 000 |
+| accountMaxCalls | Trần số call gộp mọi RUN của account `pilot` | `v2.budget_accounts` (account_id `pilot`) | đọc thật: chưa có dòng; account đã dùng 48 call / 790 590 micros. Owner chốt 2026-12-26: **200** | Dòng đã có: phải bằng đúng, sai là `planning_account_conflict`. Chưa có: số nhập lần đầu thành trần cố định. Phải ≥ maxCalls |
+| accountCapMicros | Trần chi phí gộp của account `pilot` | như trên | Owner chốt 2026-12-26: **5 000 000** ($5) | như trên; ≥ openRouterCapMicros |
 | costCenterId | Mã cost center gắn vào binding | grant ngày 18/12 (`usageBinding.costCenterId`) | `g5-pilot` | khớp `G5_PILOT_COST_CENTER` của RUN và binding window trước |
 
 ## 4. Khi vượt trần
@@ -55,6 +55,10 @@ Tăng trần cần proof do Owner ký. Agent không tự tăng được.
 
 GoGo đang dùng trần cứng, chặn trước khi gọi. Hiện **chưa có ngưỡng mềm cảnh báo** (ví dụ ở 80%): chạm trần thì Goal dừng và Owner chỉ thấy khi Goal kẹt. Cảnh báo sớm là tính năng mới, cần issue riêng.
 
-## 6. Việc còn mở (2026-12-25)
+## 6. Trạng thái (2026-12-26)
 
-- Cho kit đọc chỉ-đọc window trước (`reasoning_windows`) và account `pilot` (`budget_accounts`) rồi in ra trước khi Owner nhập, để Owner không phải đoán. Cần cấp SELECT cho reader qua `g5_bootstrap`, thêm một mật khẩu ở khối nhập đầu lượt.
+- **Đọc budget trước khi nhập: xong.** Quyền đọc đã cấp trên mini (schema `g5_recovery`, wrapper `pilot_budget_usage`), kit in giá trị thật trước khi Owner nhập. Lượt sau không hỏi mật khẩu `g5_bootstrap`.
+- **Kết quả đọc thật** (window `w-ff4a29b-20261218T133440Z-6d442249`, hết hạn 2026-12-18T14:35Z): maxCalls 5 / dùng 5; cap 425 984 / tiêu 39 944; binding null; account `pilot` chưa có dòng.
+- **Owner chốt:** trần account 200 call / $5 (ghi một lần, cố định). Tăng trần window bằng proof `IncreaseBudgetLimit` do kit ký với owner.key (phương án B); Owner nhập addCalls/addMicros mỗi lượt, kit không điền sẵn.
+- **Kit round 5** (đang review SA): signer `g5-increase-sign.mts`, mở chặn có điều kiện ở successor/common/resume, bước `kit-sync` cập nhật file trên mini, tự dựng ssh-agent khi chạy qua SSH.
+- Cảnh báo sớm (ngưỡng mềm) vẫn chưa có; cần issue riêng.

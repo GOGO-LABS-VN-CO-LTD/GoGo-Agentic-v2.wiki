@@ -291,3 +291,17 @@ Source: decisions-log 2026-11-21, PRs #64–#83, issues #81/#82, review files in
 - **Resolution:** wrapper chuẩn hoá thư mục làm việc bằng `cd -P && pwd -P` ngay sau `mktemp`.
 - **Evidence:** `night/rb8-*-reissue.log` lần nonce f936d046.
 - **Prevention:** mọi đường dẫn tạm truyền vào kiểm custody phải là realpath.
+
+### LL-G5-10 — Owner chạy kit qua SSH, không có ssh-agent (2026-12-26)
+- **Symptom:** hai lượt chạy dừng ngay `BLOCKED SSH`; `ssh-add` báo "Could not open a connection to your authentication agent".
+- **Root cause:** Owner ngồi ở mini và SSH vào MacBook để chạy kit; phiên SSH không có ssh-agent. `rb_ssh_probe` dùng `ssh -o BatchMode=yes` nên cần agent giữ `~/.ssh/gogo-g5-admin` (khoá có passphrase).
+- **Resolution:** tạm thời Owner chạy `eval "$(ssh-agent -s)"; ssh-add ~/.ssh/gogo-g5-admin` trước. Kit round 5 tự dựng agent riêng (trap kill khi thoát), hỏi passphrase một lần trong khối nhập đầu lượt.
+- **Evidence:** output Owner 2026-12-25T19:5xZ–20:06Z (VN 26/12 sáng sớm).
+- **Prevention:** kit Owner phải chạy được cả trong Terminal local lẫn phiên SSH; thiếu agent là việc của kit, không phải bước tay.
+
+### LL-G5-11 — Window cũ đã dùng hết call, kit không có đường tăng trần (2026-12-26)
+- **Symptom:** đọc budget OK rồi `BLOCKED USAGE ≥ CAP` (calls 5 ≥ maxCalls 5).
+- **Root cause:** successor window không được lớn hơn window trước nếu không có proof `IncreaseBudgetLimit` do Owner ký; release chỉ có signer trong test, kit chưa có.
+- **Resolution:** Owner chọn phương án B: kit ký IncreaseBudgetLimit bằng owner.key ngay trước khi submit window (sống ≤ 25 phút), Owner nhập addCalls/addMicros, không mặc định.
+- **Evidence:** `night/rb9-20261225T200618Z-ycPyRd7n-budget-read.budget.json`; `night/rb8-increase-stop/`; `night/rb8-increase.diff`.
+- **Prevention:** khi tạo window đầu tiên, đặt trần đủ cho cả luồng (prepare ≈ 6 call/lượt), và đọc usage trước khi lên kế hoạch.
